@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-background: #faf8f5;
+  --color-foreground: #2c2825;
+  --color-foreground-muted: #6b6560;
+  --color-accent: #b45309;
+  --color-accent-light: #f5e6d3;
+  --color-accent-hover: #92400e;
+  --color-surface: #ffffff;
+  --color-surface-warm: #fef3e2;
+  --color-border: #e8e2db;
+  --color-border-light: #f0ebe4;
+  --color-correct: #166534;
+  --color-correct-bg: #dcfce7;
+  --color-incorrect: #991b1b;
+  --color-incorrect-bg: #fee2e2;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-serif: var(--font-source-serif);
+  --font-sans: var(--font-dm-sans);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-serif), Georgia, 'Times New Roman', serif;
+}
+
+/* Smooth transitions for language switching */
+.lang-transition {
+  transition: opacity 0.15s ease-in-out;
+}
+
+/* Custom scrollbar for editorial feel */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-foreground-muted);
+}
+
+/* Reading prose styles */
+.prose p {
+  margin-bottom: 1.25em;
+  line-height: 1.8;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
 }
